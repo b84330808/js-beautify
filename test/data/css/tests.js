@@ -273,6 +273,32 @@ exports.test_data = {
             '    width: calc(100% + 45px);',
             '}'
           ]
+        },
+        {
+          comment: "Issue #2052: ~= inside an attribute selector is not a combinator",
+          input: 'a[class~="b"]{}',
+          output: 'a[class~="b"] {}'
+        },
+        { input: 'a[class ~= "b"]{}', output: 'a[class~="b"] {}' },
+        { input: 'a>b[class~="c"]+d~e{}', output: 'a{{space}}>{{space}}b[class~="c"]{{space}}+{{space}}d{{space}}~{{space}}e {}' },
+        {
+          input: 'a{&[class~="b"]>c{color: red;}}',
+          output: [
+            'a {',
+            '    &[class~="b"]{{space}}>{{space}}c {',
+            '        color: red;',
+            '    }',
+            '}'
+          ]
+        },
+        {
+          comment: "Tailwind arbitrary variants and values are single class names",
+          input: 'a{@apply [&>p]:mt-4 [&+p]:mt-2 [&~p]:mt-1;}',
+          output: [
+            'a {',
+            '    @apply [&>p]:mt-4 [&+p]:mt-2 [&~p]:mt-1;',
+            '}'
+          ]
         }
       ]
     }, {

@@ -554,7 +554,9 @@ class Beautifier:
                 and parenLevel == 0
             ):
                 # handle combinator spacing
-                if self._options.space_around_combinator:
+                # Inside [...] this is not a combinator: `~=` attribute operator,
+                # Tailwind arbitrary variant
+                if self._options.space_around_combinator and bracketLevel == 0:
                     self._output.space_before_token = True
                     self.print_string(self._ch)
                     self._output.space_before_token = True
